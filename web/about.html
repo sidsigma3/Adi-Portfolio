@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — K Aditya Dora</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <script src="../assets/app.js"></script>
+  <style>
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(32px, 4vw, 64px);
+      align-items: start;
+      padding-top: clamp(48px, 7vw, 96px);
+    }
+    .bio-grid .portrait {
+      aspect-ratio: 4 / 5;
+      background: var(--hairline);
+      border-radius: var(--rad-md);
+      overflow: hidden;
+      position: sticky;
+      top: 88px;
+    }
+    .bio-grid .portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .bio h1 {
+      font-size: clamp(40px, 6vw, 88px);
+      letter-spacing: -0.035em;
+      font-weight: 500;
+      margin: 8px 0 28px;
+      max-width: 14ch;
+      text-wrap: balance;
+    }
+    .bio .lead {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 1.9vw, 26px);
+      line-height: 1.4;
+      letter-spacing: -0.012em;
+      color: var(--fg);
+      max-width: 38ch;
+      margin-bottom: 36px;
+    }
+    .bio p { max-width: 60ch; color: var(--muted); margin-bottom: 22px; font-size: 16px; line-height: 1.65; }
+    .bio p strong { color: var(--fg); font-weight: 500; }
+    .timeline {
+      margin-top: clamp(40px, 5vw, 64px);
+      border-top: 1px solid var(--hairline);
+    }
+    .timeline .row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .timeline .row .year {
+      font: 500 13px/1.4 var(--font-mono);
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .timeline .row .what { font-size: 15px; }
+    .timeline .row .what strong { font-family: var(--font-display); letter-spacing: -0.01em; font-weight: 500; display: block; margin-bottom: 4px; font-size: 17px; }
+    .timeline .row .what span { color: var(--muted); font-size: 14px; }
+
+    .kit {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin: 64px 0;
+    }
+    .kit .item {
+      padding: 28px;
+      border-right: 1px solid var(--hairline);
+    }
+    .kit .item:last-child { border-right: 0; }
+    .kit .item h4 {
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .kit .item ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .kit .item ul li { display: flex; justify-content: space-between; gap: 12px; }
+    .kit .item ul li .meta { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+
+    @media (max-width: 900px) {
+      .bio-grid { grid-template-columns: 1fr; }
+      .bio-grid .portrait { position: static; max-width: 420px; }
+      .kit { grid-template-columns: 1fr; }
+      .kit .item { border-right: 0; border-bottom: 1px solid var(--hairline); }
+      .kit .item:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <a href="home.html" class="brand"><span class="mark"></span><span>K Aditya</span><span class="role">Portrait · Studio</span></a>
+    <nav class="nav-links">
+      <a href="home.html">Index</a>
+      <a href="work.html">Work</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="services.html">Services</a>
+      <a href="journal.html">Journal</a>
+      <a href="press.html">Press</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" data-menu-toggle aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="bio-grid">
+    <div class="portrait">
+      <img src="https://picsum.photos/seed/aditya-portrait/1000/1250" alt="K Aditya Dora, photographed in his Bandra studio." />
+    </div>
+    <div class="bio">
+      <span class="eyebrow">About — Studio note</span>
+      <h1>I make portraits the slow way, mostly indoors, mostly on film.</h1>
+      <p class="lead">There is a kind of stillness that only happens after the first ten minutes of small talk. That is the picture I am usually trying to get.</p>
+
+      <p>I'm <strong>K Aditya Dora</strong>, a portrait photographer working out of a small first-floor studio in Bandra West, Bombay. I started this practice in 2015 after seven years of editorial work for newspapers, which taught me how to be quiet and how to be quick — both of which I now try to forget in the studio.</p>
+
+      <p>My work is mostly on medium-format film — a Hasselblad 907X loaded with Kodak Portra or Tri-X — and almost always uses one window or one continuous light. I print in-house when I can and through Tasveer in Bangalore when I cannot. I am suspicious of any portrait that looks like it was retouched.</p>
+
+      <p>I work with couples, families, founders, and the occasional magazine. I take fewer than thirty commissions a year so I can give each one the time it actually needs. If you're considering writing — please do, even if the date is far away. <a href="contact.html" style="color: var(--fg); text-decoration: underline; text-underline-offset: 4px;">Start an email →</a></p>
+
+      <div class="timeline">
+        <div class="row">
+          <div class="year">2026 — now</div>
+          <div class="what"><strong>Studio in Bandra, Bombay</strong><span>Portrait, editorial, the occasional brand commission. Currently booking Spring '26.</span></div>
+        </div>
+        <div class="row">
+          <div class="year">2023 — 25</div>
+          <div class="what"><strong>'Long Nights' — a documentary series</strong><span>A two-year project on Bombay's late-shift workers. Published as a book by Speaking Tiger, 2025.</span></div>
+        </div>
+        <div class="row">
+          <div class="year">2021</div>
+          <div class="what"><strong>Solo show — 'Salt'</strong><span>Tasveer Gallery, Bangalore. 24 silver gelatin prints. Sold out.</span></div>
+        </div>
+        <div class="row">
+          <div class="year">2018</div>
+          <div class="what"><strong>Toto Award for Photography</strong><span>Awarded for the series 'The Last Mile Tailors'.</span></div>
+        </div>
+        <div class="row">
+          <div class="year">2015</div>
+          <div class="what"><strong>Began the studio practice</strong><span>Left The Hindu's photo desk after six years. Bought one camera, rented one room.</span></div>
+        </div>
+        <div class="row">
+          <div class="year">2008</div>
+          <div class="what"><strong>National Institute of Design, Ahmedabad</strong><span>BDes, Photography. Graduating thesis on the Bombay textile mill closures.</span></div>
+        </div>
+      </div>
+
+      <div class="kit">
+        <div class="item">
+          <h4>Cameras</h4>
+          <ul>
+            <li><span>Hasselblad 907X · CFV II</span><span class="meta">primary</span></li>
+            <li><span>Leica M6 · 35mm</span><span class="meta">walkabout</span></li>
+            <li><span>Mamiya 7 · 80mm</span><span class="meta">travel</span></li>
+            <li><span>Sony A7 IV · digital</span><span class="meta">commercial only</span></li>
+          </ul>
+        </div>
+        <div class="item">
+          <h4>Glass</h4>
+          <ul>
+            <li><span>Hasselblad XCD 80 · ƒ1.9</span><span class="meta">workhorse</span></li>
+            <li><span>Hasselblad XCD 38 · ƒ2.5</span><span class="meta">environment</span></li>
+            <li><span>Leica Summicron 35 · ƒ2</span><span class="meta">street</span></li>
+            <li><span>Sony GM 85 · ƒ1.4</span><span class="meta">tight portrait</span></li>
+          </ul>
+        </div>
+        <div class="item">
+          <h4>Light</h4>
+          <ul>
+            <li><span>One west-facing window</span><span class="meta">noon — 3pm</span></li>
+            <li><span>Profoto B10X · 250Ws</span><span class="meta">overcast days</span></li>
+            <li><span>5' octabox · diffusion</span><span class="meta">key</span></li>
+            <li><span>4×8 V-flat · negative fill</span><span class="meta">always</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="footer-tag">K Aditya Dora — making quiet portraits since 2015.</div></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="press.html">Press</a></li><li><a href="journal.html">Journal</a></li></ul></div>
+      <div><h4>Work</h4><ul><li><a href="work.html">Archive</a></li><li><a href="series.html">Series</a></li><li><a href="work.html">Editorial</a></li><li><a href="work.html">Personal</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Are.na</a></li><li><a href="#">Read.cv</a></li><li><a href="contact.html">Email →</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> K Aditya Dora · Studio in Bandra, Bombay</span>
+      <span>Site index: 09 pages</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

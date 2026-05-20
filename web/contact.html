@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact & Booking — K Aditya Dora</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <script src="../assets/app.js"></script>
+  <style>
+    .c-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(32px, 5vw, 80px);
+      padding-top: clamp(48px, 7vw, 96px);
+      padding-bottom: 80px;
+      align-items: start;
+    }
+    .c-grid .side {
+      position: sticky;
+      top: 88px;
+    }
+    .c-grid h1 {
+      font-size: clamp(40px, 5.5vw, 76px);
+      letter-spacing: -0.035em;
+      font-weight: 500;
+      margin: 16px 0 24px;
+      max-width: 12ch;
+      text-wrap: balance;
+    }
+    .c-grid .lead {
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1.45;
+      color: var(--fg);
+      margin-bottom: 32px;
+      max-width: 32ch;
+      letter-spacing: -0.005em;
+    }
+    .c-grid .meta {
+      display: grid;
+      gap: 22px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 28px;
+    }
+    .c-grid .meta .row { display: grid; grid-template-columns: 110px 1fr; gap: 14px; font-size: 14px; align-items: baseline; }
+    .c-grid .meta .row .k {
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .c-grid .meta .row .v a { border-bottom: 1px solid var(--hairline); padding-bottom: 1px; }
+    .c-grid .meta .row .v a:hover { border-color: var(--fg); }
+    .c-grid .meta .row .v .num { color: var(--fg); }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--rad-lg);
+      padding: clamp(28px, 4vw, 48px);
+    }
+    .form-card h3 {
+      font-size: clamp(20px, 2.2vw, 28px);
+      letter-spacing: -0.015em;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .form-card .step-eyebrow {
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .form-step {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .form-step:last-of-type { border-bottom: 0; }
+    .form-step h4 {
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .form-step h4 .num { color: var(--accent); margin-right: 8px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 700px) {
+      .c-grid { grid-template-columns: 1fr; }
+      .c-grid .side { position: static; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .form-status {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: var(--rad-md);
+      font-size: 14px;
+      display: none;
+      line-height: 1.5;
+    }
+    .form-status[data-state="ok"] {
+      display: block;
+      background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+      color: var(--fg);
+    }
+    .form-status[data-state="err"] {
+      display: block;
+      background: color-mix(in srgb, oklch(58% 0.18 25) 8%, var(--bg));
+      border: 1px solid color-mix(in srgb, oklch(58% 0.18 25) 30%, var(--border));
+      color: var(--fg);
+    }
+    .submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 28px;
+      flex-wrap: wrap;
+    }
+    .submit-row .subtle { font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.04em; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <a href="home.html" class="brand"><span class="mark"></span><span>K Aditya</span><span class="role">Portrait · Studio</span></a>
+    <nav class="nav-links">
+      <a href="home.html">Index</a>
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="journal.html">Journal</a>
+      <a href="press.html">Press</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" data-menu-toggle aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="c-grid">
+
+    <aside class="side">
+      <span class="eyebrow">Contact — Studio</span>
+      <h1>Write to me — every sitting starts with an email.</h1>
+      <p class="lead">I read every message myself. Replies come within 48 hours from my own address. There is no studio manager and there is no template.</p>
+
+      <div class="meta">
+        <div class="row">
+          <span class="k">Email</span>
+          <span class="v"><a href="mailto:kaditya@studio.in"><span class="num">kaditya@studio.in</span></a></span>
+        </div>
+        <div class="row">
+          <span class="k">Phone · WhatsApp</span>
+          <span class="v"><span class="num">+91 98200 41562</span></span>
+        </div>
+        <div class="row">
+          <span class="k">Studio</span>
+          <span class="v">Pali Hill, Bandra West<br/>Mumbai 400050, India</span>
+        </div>
+        <div class="row">
+          <span class="k">Studio hours</span>
+          <span class="v"><span class="num">Tue — Sat · 10:30 — 19:00</span> IST</span>
+        </div>
+        <div class="row">
+          <span class="k">Spring '26</span>
+          <span class="v">Currently booking April → June. Five sitting slots open.</span>
+        </div>
+        <div class="row">
+          <span class="k">Elsewhere</span>
+          <span class="v">
+            <a href="#">Instagram</a> &nbsp;·&nbsp; <a href="#">Are.na</a> &nbsp;·&nbsp; <a href="#">Read.cv</a>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <form class="form-card" data-booking-form novalidate>
+      <span class="step-eyebrow">Booking enquiry — Spring '26</span>
+      <h3>Tell me about the picture you'd like to make.</h3>
+
+      <div class="form-step">
+        <h4><span class="num">01</span>About you</h4>
+        <div class="two-col">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="First and last" />
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@somewhere.in" />
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="f-phone">Phone (optional)</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 …" />
+          </div>
+          <div class="field">
+            <label for="f-where">Where are you based?</label>
+            <input id="f-where" name="where" type="text" placeholder="City, country" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-step">
+        <h4><span class="num">02</span>About the shoot</h4>
+        <div class="field" data-seg>
+          <label>What kind of sitting?</label>
+          <div class="choice-row">
+            <button type="button" class="choice" aria-pressed="false" data-value="sitting">The Sitting</button>
+            <button type="button" class="choice" aria-pressed="false" data-value="day">The Day</button>
+            <button type="button" class="choice" aria-pressed="false" data-value="commission">The Commission</button>
+            <button type="button" class="choice" aria-pressed="false" data-value="not-sure">Not sure yet</button>
+          </div>
+          <input type="hidden" name="shoot" />
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="f-when">Rough date</label>
+            <input id="f-when" name="when" type="text" placeholder="e.g. mid-May, or 14 May 2026" />
+          </div>
+          <div class="field">
+            <label for="f-budget">Budget range (INR)</label>
+            <select id="f-budget" name="budget">
+              <option value="">— Select a range</option>
+              <option>Under ₹ 50,000</option>
+              <option>₹ 50,000 — 1,00,000</option>
+              <option>₹ 1,00,000 — 2,50,000</option>
+              <option>₹ 2,50,000 — 5,00,000</option>
+              <option>Above ₹ 5,00,000</option>
+              <option>Tell me what's right</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-step">
+        <h4><span class="num">03</span>What's the picture for?</h4>
+        <div class="field">
+          <label for="f-msg">In a few sentences</label>
+          <textarea id="f-msg" name="message" required placeholder="Who's in the frame, where you imagine it, anything you've been thinking about. Half-formed is welcome."></textarea>
+        </div>
+        <div class="field" data-seg>
+          <label>How did you find me?</label>
+          <div class="choice-row">
+            <button type="button" class="choice" aria-pressed="false" data-value="referral">A friend</button>
+            <button type="button" class="choice" aria-pressed="false" data-value="press">A magazine / press</button>
+            <button type="button" class="choice" aria-pressed="false" data-value="instagram">Instagram</button>
+            <button type="button" class="choice" aria-pressed="false" data-value="search">Search</button>
+            <button type="button" class="choice" aria-pressed="false" data-value="other">Somewhere else</button>
+          </div>
+          <input type="hidden" name="source" />
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <span class="subtle">Replies within 48 hrs · Mon — Sat · IST</span>
+        <button type="submit" class="btn">Send the enquiry <span class="arr">→</span></button>
+      </div>
+      <div class="form-status" data-form-status role="status" aria-live="polite"></div>
+    </form>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="footer-tag">K Aditya Dora — making quiet portraits since 2015.</div></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="press.html">Press</a></li><li><a href="journal.html">Journal</a></li></ul></div>
+      <div><h4>Work</h4><ul><li><a href="work.html">Archive</a></li><li><a href="series.html">Series</a></li><li><a href="work.html">Editorial</a></li><li><a href="work.html">Personal</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Are.na</a></li><li><a href="#">Read.cv</a></li><li><a href="contact.html">Email →</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> K Aditya Dora · Studio in Bandra, Bombay</span>
+      <span>Site index: 09 pages</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

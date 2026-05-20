@@ -1,0 +1,355 @@
+
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>K Aditya — portfolio · design index</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/app.js"></script>
+  <style>
+    body { background: var(--bg); min-height: 100vh; }
+    .idx-hero { padding: clamp(56px, 9vw, 120px) 0 clamp(40px, 6vw, 80px); border-bottom: 1px solid var(--hairline); }
+    .idx-hero .top { display: flex; justify-content: space-between; align-items: baseline; font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; padding-bottom: 18px; border-bottom: 1px solid var(--hairline); flex-wrap: wrap; gap: 12px; }
+    .idx-hero h1 { font-size: clamp(48px, 8vw, 140px); letter-spacing: -0.045em; font-weight: 500; line-height: 0.92; max-width: 14ch; text-wrap: balance; margin-bottom: 32px; }
+    .idx-hero h1 .ital { font-style: italic; font-weight: 400; color: var(--muted); }
+    .idx-hero .lead { font-family: var(--font-display); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: var(--muted); max-width: 60ch; letter-spacing: -0.005em; }
+    .idx-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin-top: 56px; }
+    .idx-meta .col { padding: 24px 24px 24px 0; border-right: 1px solid var(--hairline); }
+    .idx-meta .col:last-child { border-right: 0; padding-right: 0; }
+    .idx-meta .col .k { font: 500 11px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .idx-meta .col .v { font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.015em; }
+    .surfaces { padding: clamp(48px, 6vw, 96px) 0; }
+    .surfaces .sect-head { display: flex; justify-content: space-between; align-items: end; padding-bottom: 24px; margin-bottom: 40px; border-bottom: 1px solid var(--hairline); gap: 24px; flex-wrap: wrap; }
+    .surfaces .sect-head h2 { font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -0.025em; font-weight: 500; }
+    .surfaces .sect-head .meta { font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.06em; color: var(--muted); }
+    .surf-grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(20px, 2vw, 36px); margin-bottom: clamp(20px, 2vw, 36px); }
+    .surf-card { display: block; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--rad-lg); overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .25s ease, box-shadow .25s ease; position: relative; }
+    .surf-card:hover { transform: translateY(-4px); border-color: var(--border); box-shadow: 0 20px 40px -20px rgba(0,0,0,0.12); }
+    .surf-card .preview { position: relative; overflow: hidden; background: linear-gradient(135deg, oklch(95% 0.005 250), oklch(90% 0.008 250)); }
+    .surf-card .preview img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+    .surf-card:hover .preview img { transform: scale(1.03); }
+    .surf-card .preview.ar-32 { aspect-ratio: 3 / 2; }
+    .surf-card .preview.ar-43 { aspect-ratio: 4 / 3; }
+    .surf-card .preview.ar-11 { aspect-ratio: 1 / 1; }
+    .surf-card .body { padding: 28px 28px 32px; display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+    .surf-card .body .left { flex: 1; }
+    .surf-card .body .kind { font: 500 11px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .surf-card .body h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.1; margin: 10px 0 8px; }
+    .surf-card .body p { font-size: 14px; color: var(--muted); line-height: 1.5; max-width: 42ch; }
+    .surf-card .body .num { font: 500 13px/1 var(--font-mono); color: var(--muted); letter-spacing: 0.06em; text-align: right; white-space: nowrap; }
+    .surf-card .body .num .arr { display: inline-block; margin-left: 6px; transition: transform .2s ease; }
+    .surf-card:hover .body .num .arr { transform: translateX(4px); }
+    .surf-grid.quad { grid-template-columns: 1fr 1fr 1fr 1fr; gap: clamp(14px, 1.6vw, 24px); }
+    .surf-grid.flip { grid-template-columns: 5fr 7fr; }
+    @media (max-width: 1100px) { .surf-grid.quad { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 900px) {
+      .surf-grid { grid-template-columns: 1fr !important; }
+      .idx-meta { grid-template-columns: 1fr 1fr; }
+      .idx-meta .col:nth-child(2) { border-right: 0; }
+      .idx-meta .col:nth-child(1), .idx-meta .col:nth-child(2) { border-bottom: 1px solid var(--hairline); padding-bottom: 24px; }
+      .idx-meta .col:nth-child(3), .idx-meta .col:nth-child(4) { padding-top: 24px; }
+    }
+    @media (max-width: 540px) {
+      .surf-card .body { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .surf-card .body .num { text-align: left; }
+    }
+    .preview-desktop { aspect-ratio: 3 / 2; background: linear-gradient(180deg, oklch(15% 0.01 250), oklch(18% 0.008 250)); position: relative; display: grid; place-items: center; padding: 24px; overflow: hidden; }
+    .preview-desktop .browser { width: 92%; height: 88%; background: var(--bg); border-radius: 8px 8px 12px 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5); overflow: hidden; display: flex; flex-direction: column; }
+    .preview-desktop .browser-bar { height: 28px; background: oklch(95% 0.004 250); border-bottom: 1px solid var(--hairline); display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+    .preview-desktop .browser-bar .d { width: 9px; height: 9px; border-radius: 50%; background: oklch(80% 0.008 250); }
+    .preview-desktop .browser-bar .url { flex: 1; margin-left: 12px; height: 18px; background: var(--bg); border-radius: 6px; font: 500 10px/18px var(--font-mono); color: var(--muted); padding: 0 10px; letter-spacing: 0.04em; }
+    .preview-desktop .browser .shot { flex: 1; background: var(--bg); overflow: hidden; }
+    .preview-desktop .browser .shot img { width:100%; height:100%; object-fit:cover; }
+    .preview-mobile { aspect-ratio: 4 / 3; background: linear-gradient(180deg, oklch(94% 0.005 250), oklch(91% 0.008 250)); position: relative; display: flex; align-items: end; justify-content: center; gap: 20px; overflow: hidden; padding: 32px 24px 0; }
+    .preview-mobile .mini-phone { width: 170px; height: 320px; background: linear-gradient(160deg, #2a2c30, #0d0e12); border-radius: 24px; padding: 5px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.3); flex-shrink: 0; }
+    .preview-mobile .mini-phone .mini-scr { width: 100%; height: 100%; border-radius: 19px; background: #fff; overflow: hidden; position: relative; }
+    .preview-mobile .mini-phone .mini-scr img { width:100%; height:100%; object-fit:cover; }
+    .preview-mobile .mini-phone:nth-child(1) { transform: rotate(-3deg) translateY(20px); }
+    .preview-mobile .mini-phone:nth-child(2) { z-index: 2; }
+    .preview-mobile .mini-phone:nth-child(3) { transform: rotate(3deg) translateY(20px); }
+    .preview-series { aspect-ratio: 1 / 1; overflow: hidden; background: #000; }
+    .preview-series img { width:100%; height:100%; object-fit:cover; filter:contrast(1.05); }
+    .sys-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin: clamp(48px, 6vw, 96px) 0; }
+    .sys-row .it { padding: 28px 32px; border-right: 1px solid var(--hairline); }
+    .sys-row .it:last-child { border-right: 0; }
+    .sys-row .it h4 { font: 500 11px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .sys-row .it .big { font-family: var(--font-display); font-weight: 500; font-size: 22px; letter-spacing: -0.015em; margin-bottom: 10px; }
+    .sys-row .it .sm { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .sys-row .palette-line { display: flex; gap: 4px; margin-bottom: 14px; }
+    .sys-row .palette-line .sw { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--hairline); }
+    @media (max-width: 800px) {
+      .sys-row { grid-template-columns: 1fr; }
+      .sys-row .it { border-right: 0; border-bottom: 1px solid var(--hairline); }
+      .sys-row .it:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <a href="index.html" class="brand"><span class="mark"></span><span>K Aditya</span><span class="role">Design index</span></a>
+    <nav class="nav-links">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="web/home.html">Web</a>
+      <a href="mobile-ios.html">iOS</a>
+      <a href="mobile-android.html">Android</a>
+      <a href="web/contact.html">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" data-menu-toggle aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="idx-hero">
+  <div class="wrap">
+    <div class="top">
+      <span>Project № 042 · K Aditya Dora</span>
+      <span>Modern minimal · Light & dark · 11 files</span>
+    </div>
+    <h1>A photographer's portfolio, across <span class="ital">three</span> surfaces.</h1>
+    <p class="lead">A full portfolio system for K Aditya Dora — portrait & studio photographer in Bombay. Eight responsive web pages, an iOS companion app, and an Android counterpart, sharing a single visual system and content model.</p>
+    <div class="idx-meta">
+      <div class="col"><div class="k">Practice</div><div class="v">Portrait · Studio</div></div>
+      <div class="col"><div class="k">Surfaces</div><div class="v">Web · iOS · Android</div></div>
+      <div class="col"><div class="k">Direction</div><div class="v">Modern minimal</div></div>
+      <div class="col"><div class="k">Theme</div><div class="v">Light & dark</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="surfaces">
+  <div class="wrap">
+    <div class="sect-head">
+      <h2>Surfaces — open each one.</h2>
+      <div class="meta">9 + 1 + 1 = 11 files · click any card to enter</div>
+    </div>
+
+    <div class="surf-grid">
+      <a class="surf-card" href="web/home.html">
+        <div class="preview preview-desktop">
+          <div class="browser">
+            <div class="browser-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="url">kaditya.studio</span></div>
+            <div class="shot"><img src="https://picsum.photos/seed/aditya-hero-9/1600/1000" alt="" loading="lazy" /></div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="left">
+            <div class="kind">Web · Home</div>
+            <h3>The full responsive site.</h3>
+            <p>Editorial-leaning home with hero, featured series, recent journal, and a Spring '26 booking strip. Resizes cleanly from 360px up to 1920px.</p>
+          </div>
+          <div class="num">web / home.html<br/><span class="arr">→</span></div>
+        </div>
+      </a>
+      <a class="surf-card" href="web/work.html">
+        <div class="preview preview-series"><img src="https://picsum.photos/seed/aditya-w5/1200/1200" alt="" loading="lazy" /></div>
+        <div class="body">
+          <div class="left">
+            <div class="kind">Web · Archive</div>
+            <h3>Forty-two series, filtered.</h3>
+            <p>Working archive with filter chips and a responsive masonry grid. Each tile opens its series detail.</p>
+          </div>
+          <div class="num">web / work.html<br/><span class="arr">→</span></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="surf-grid flip">
+      <a class="surf-card" href="web/series.html">
+        <div class="preview preview-series"><img src="https://picsum.photos/seed/aditya-s1/1200/1200" alt="" loading="lazy" /></div>
+        <div class="body">
+          <div class="left">
+            <div class="kind">Web · Series</div>
+            <h3>'Studio Diaries — Vol. I'</h3>
+            <p>A single series, opened. Asymmetric gallery, frame metadata, a pull quote, and credits.</p>
+          </div>
+          <div class="num">web / series.html<br/><span class="arr">→</span></div>
+        </div>
+      </a>
+      <a class="surf-card" href="web/about.html">
+        <div class="preview preview-desktop">
+          <div class="browser">
+            <div class="browser-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="url">kaditya.studio/about</span></div>
+            <div class="shot"><img src="https://picsum.photos/seed/aditya-portrait/1200/800" alt="" loading="lazy" /></div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="left">
+            <div class="kind">Web · About</div>
+            <h3>Bio, timeline, kit.</h3>
+            <p>The studio note — twenty years of practice, the chronology behind it, and the cameras, lenses, and lights I actually use.</p>
+          </div>
+          <div class="num">web / about.html<br/><span class="arr">→</span></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="surf-grid quad">
+      <a class="surf-card" href="web/services.html">
+        <div class="preview ar-43" style="background: var(--surface); display: grid; place-items: center; padding: 24px;">
+          <div style="text-align:center;">
+            <div class="num" style="font-family: var(--font-display); font-size: 32px; font-weight: 500; letter-spacing: -0.025em;">₹ 38,000</div>
+            <div class="num" style="font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 8px;">from / sitting</div>
+            <div style="display:flex; gap: 8px; justify-content: center; margin-top: 24px;">
+              <span style="font: 500 10px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted);">Sitting</span>
+              <span style="font: 500 10px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 10px; background: var(--fg); color: var(--bg); border-radius: 999px;">The Day</span>
+              <span style="font: 500 10px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted);">Comm.</span>
+            </div>
+          </div>
+        </div>
+        <div class="body" style="flex-direction:column; align-items:start; gap:14px;">
+          <div class="left"><div class="kind">Services</div><h3 style="font-size: 22px;">Pricing & packages.</h3></div>
+          <div class="num"><span class="arr">→</span></div>
+        </div>
+      </a>
+      <a class="surf-card" href="web/journal.html">
+        <div class="preview ar-43" style="background: var(--surface); display: grid; place-items: center; padding: 28px;">
+          <div style="font-family: var(--font-display); font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 500; text-wrap: balance;">On photographing strangers in the first five minutes.</div>
+        </div>
+        <div class="body" style="flex-direction:column; align-items:start; gap:14px;">
+          <div class="left"><div class="kind">Journal</div><h3 style="font-size: 22px;">Sixty-one notes.</h3></div>
+          <div class="num"><span class="arr">→</span></div>
+        </div>
+      </a>
+      <a class="surf-card" href="web/press.html">
+        <div class="preview ar-43" style="background: var(--surface); display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 24px; gap: 16px;">
+          <div style="font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 24px; letter-spacing: -0.02em; color: var(--muted);">Vogue</div>
+          <div style="font-family: var(--font-display); font-weight: 500; font-size: 16px; letter-spacing: -0.01em;">Forbes</div>
+          <div style="font-family: var(--font-display); font-weight: 500; font-size: 14px; letter-spacing: -0.01em;">AD</div>
+          <div style="font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 14px; letter-spacing: -0.01em; color: var(--muted);">Mint</div>
+          <div style="font-family: var(--font-display); font-weight: 500; font-size: 13px; letter-spacing: -0.01em;">Condé Nast</div>
+          <div style="font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 12px; letter-spacing: -0.01em; color: var(--muted);">The Hindu</div>
+        </div>
+        <div class="body" style="flex-direction:column; align-items:start; gap:14px;">
+          <div class="left"><div class="kind">Press</div><h3 style="font-size: 22px;">Features & clients.</h3></div>
+          <div class="num"><span class="arr">→</span></div>
+        </div>
+      </a>
+      <a class="surf-card" href="web/contact.html">
+        <div class="preview ar-43" style="background: color-mix(in srgb, var(--accent) 8%, var(--bg)); display: grid; place-items: center; padding: 24px;">
+          <div style="text-align:center;">
+            <div style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; line-height:1.1; text-wrap:balance; max-width: 14ch; margin: 0 auto 16px;">Start a booking</div>
+            <div style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--fg); color: var(--bg); border-radius: 999px; font: 500 12px/1 var(--font-body);">kaditya@studio.in →</div>
+          </div>
+        </div>
+        <div class="body" style="flex-direction:column; align-items:start; gap:14px;">
+          <div class="left"><div class="kind">Contact</div><h3 style="font-size: 22px;">Interactive enquiry.</h3></div>
+          <div class="num"><span class="arr">→</span></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="surf-grid">
+      <a class="surf-card" href="mobile-ios.html">
+        <div class="preview preview-mobile">
+          <div class="mini-phone"><div class="mini-scr"><img src="https://picsum.photos/seed/aditya-ios-1/400/720" alt="" loading="lazy" /></div></div>
+          <div class="mini-phone"><div class="mini-scr"><img src="https://picsum.photos/seed/aditya-ios-h2/400/720" alt="" loading="lazy" /></div></div>
+          <div class="mini-phone"><div class="mini-scr" style="background: #faf9f7; padding: 24px 14px; font-family: -apple-system, sans-serif;">
+            <div style="font-size: 9px; color: #c96442; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;">Spring '26</div>
+            <div style="font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: #000; line-height: 1.2;">Start a sitting in two minutes.</div>
+            <div style="margin-top: 14px; display: flex; gap: 4px; flex-wrap: wrap;">
+              <span style="font-size: 9px; background: #1a1a1a; color: #fff; padding: 4px 8px; border-radius: 999px;">Sitting</span>
+              <span style="font-size: 9px; background: rgba(0,0,0,0.06); color: rgba(0,0,0,0.7); padding: 4px 8px; border-radius: 999px;">Day</span>
+            </div>
+          </div></div>
+        </div>
+        <div class="body">
+          <div class="left">
+            <div class="kind">iOS · iPhone 15 Pro</div>
+            <h3>Native iOS app — three screens.</h3>
+            <p>SF Pro, large titles, translucent tab bar with backdrop blur. Light & dark adapt to the system. Built around iOS 18 patterns.</p>
+          </div>
+          <div class="num">mobile-ios.html<br/><span class="arr">→</span></div>
+        </div>
+      </a>
+      <a class="surf-card" href="mobile-android.html">
+        <div class="preview preview-mobile" style="background: linear-gradient(180deg, oklch(96% 0.005 250), oklch(92% 0.012 240));">
+          <div class="mini-phone" style="border-radius: 22px;"><div class="mini-scr" style="border-radius: 17px;"><img src="https://picsum.photos/seed/aditya-and-1/400/720" alt="" loading="lazy" /></div></div>
+          <div class="mini-phone" style="border-radius: 22px;"><div class="mini-scr" style="border-radius: 17px;"><img src="https://picsum.photos/seed/aditya-and-h2/400/720" alt="" loading="lazy" /></div></div>
+          <div class="mini-phone" style="border-radius: 22px;"><div class="mini-scr" style="border-radius: 17px; background: #fafafa; padding: 24px 14px; font-family: 'Roboto', sans-serif;">
+            <div style="font-size: 9px; font-weight: 600; color: rgba(0,0,0,0.55); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px;">Spring '26</div>
+            <div style="font-family: 'Google Sans', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: #000; line-height: 1.2;">Start a sitting in two minutes.</div>
+            <div style="margin-top: 14px; display: flex; gap: 4px; flex-wrap: wrap;">
+              <span style="font-size: 9px; background: #fde2d4; color: #5e2a0f; padding: 5px 8px; border-radius: 8px; font-weight: 500;">Sitting</span>
+              <span style="font-size: 9px; border: 1px solid rgba(0,0,0,0.15); padding: 4px 8px; border-radius: 8px;">Day</span>
+            </div>
+          </div></div>
+        </div>
+        <div class="body">
+          <div class="left">
+            <div class="kind">Android · Pixel 8</div>
+            <h3>Material 3 (Material You) app.</h3>
+            <p>Google Sans + Roboto, rounded chip set, pill extended FAB, navigation bar with active-blob indicator. Light & dark.</p>
+          </div>
+          <div class="num">mobile-android.html<br/><span class="arr">→</span></div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom: clamp(48px, 6vw, 96px);">
+  <div class="sect-head" style="display:flex; justify-content:space-between; align-items:end; padding-bottom: 24px; margin-bottom: 32px; border-bottom: 1px solid var(--hairline); gap: 24px; flex-wrap: wrap;">
+    <h2 style="font-size: clamp(24px, 2.8vw, 36px); letter-spacing:-0.025em; font-weight:500;">Design system — one direction, three surfaces.</h2>
+    <div style="font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.06em; color: var(--muted);">Modern minimal · OKLch tokens</div>
+  </div>
+  <div class="sys-row">
+    <div class="it">
+      <h4>Palette — Light</h4>
+      <div class="palette-line">
+        <div class="sw" style="background: oklch(99% 0.002 240);"></div>
+        <div class="sw" style="background: oklch(100% 0 0); border-color: var(--border);"></div>
+        <div class="sw" style="background: oklch(18% 0.012 250);"></div>
+        <div class="sw" style="background: oklch(54% 0.012 250);"></div>
+        <div class="sw" style="background: oklch(92% 0.005 250);"></div>
+        <div class="sw" style="background: oklch(58% 0.18 255);"></div>
+      </div>
+      <div class="sm">Near-white canvas, near-black ink, deep accent blue used at most twice per screen.</div>
+    </div>
+    <div class="it">
+      <h4>Palette — Dark</h4>
+      <div class="palette-line">
+        <div class="sw" style="background: oklch(13% 0.005 250);"></div>
+        <div class="sw" style="background: oklch(16% 0.006 250);"></div>
+        <div class="sw" style="background: oklch(96% 0.004 250);"></div>
+        <div class="sw" style="background: oklch(64% 0.012 250);"></div>
+        <div class="sw" style="background: oklch(24% 0.008 250);"></div>
+        <div class="sw" style="background: oklch(72% 0.16 255);"></div>
+      </div>
+      <div class="sm">Inverted, with a lifted accent so chrome reads on dark surfaces without competing with photographs.</div>
+    </div>
+    <div class="it">
+      <h4>Type</h4>
+      <div class="big" style="font-family: var(--font-display);">Aa — SF Pro Display</div>
+      <div class="sm">Display: SF Pro Display, -0.022em letter-spacing, balanced text-wrap. Body: SF Pro Text · 16px / 1.55. Numerics & metadata: SF Mono with tabular-nums.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="footer-tag">K Aditya Dora — making quiet portraits since 2015.</div></div>
+      <div><h4>Web</h4><ul><li><a href="web/home.html">Home</a></li><li><a href="web/work.html">Work</a></li><li><a href="web/about.html">About</a></li><li><a href="web/services.html">Services</a></li></ul></div>
+      <div><h4>More</h4><ul><li><a href="web/journal.html">Journal</a></li><li><a href="web/press.html">Press</a></li><li><a href="web/contact.html">Contact</a></li><li><a href="web/series.html">Series detail</a></li></ul></div>
+      <div><h4>Apps</h4><ul><li><a href="mobile-ios.html">iOS</a></li><li><a href="mobile-android.html">Android</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> K Aditya Dora · Studio in Bandra, Bombay</span>
+      <span>Project index · 11 files</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

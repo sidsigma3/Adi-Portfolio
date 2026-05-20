@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services — K Aditya Dora</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <script src="../assets/app.js"></script>
+  <style>
+    .svc-head { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(28px, 4vw, 56px); border-bottom: 1px solid var(--hairline); }
+    .svc-head h1 { font-size: clamp(40px, 6.5vw, 96px); letter-spacing:-0.035em; font-weight:500; margin: 16px 0 24px; max-width: 18ch; }
+    .svc-head p { max-width: 60ch; }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin: clamp(40px, 5vw, 64px) 0;
+    }
+    .pkg {
+      padding: 36px 32px 32px;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+    }
+    .pkg:last-child { border-right: 0; }
+    .pkg.featured {
+      background: var(--surface);
+      background: color-mix(in srgb, var(--accent) 5%, var(--bg));
+    }
+    .pkg .badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .pkg .kind {
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .pkg .name {
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      font-size: clamp(26px, 2.8vw, 36px);
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    .pkg .price {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .pkg .price .from {
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .pkg .price .unit { font-size: 13px; color: var(--muted); font-family: var(--font-body); letter-spacing: 0; margin-left: 6px; }
+    .pkg ul { list-style: none; display: grid; gap: 12px; font-size: 14px; line-height: 1.4; flex-grow: 1; }
+    .pkg ul li { display: flex; gap: 12px; }
+    .pkg ul li::before { content: '—'; color: var(--muted); flex-shrink: 0; }
+    .pkg .cta { margin-top: 8px; }
+
+    .add-ons {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .add-on {
+      padding: 24px 28px;
+      border-right: 1px solid var(--hairline);
+      border-top: 1px solid var(--hairline);
+    }
+    .add-on:nth-child(3n) { border-right: 0; }
+    .add-on .num { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+    .add-on h4 { font-family: var(--font-display); font-weight: 500; letter-spacing:-0.01em; margin: 6px 0 8px; font-size: 17px; }
+    .add-on p { font-size: 13px; color: var(--muted); }
+    .add-on .price { margin-top: 14px; font-family: var(--font-display); font-weight: 500; font-size: 18px; }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin: clamp(40px, 5vw, 64px) 0;
+    }
+    .process .step {
+      padding: 28px;
+      border-right: 1px solid var(--hairline);
+    }
+    .process .step:last-child { border-right: 0; }
+    .process .step .num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+    .process .step h4 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      font-size: 20px;
+      margin: 10px 0 8px;
+    }
+    .process .step p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+    .faq {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 48px;
+      padding: clamp(48px, 6vw, 80px) 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .faq h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing:-0.025em; font-weight:500; max-width: 12ch; }
+    .faq details {
+      border-bottom: 1px solid var(--hairline);
+      padding: 18px 0;
+    }
+    .faq details:first-of-type { border-top: 1px solid var(--hairline); }
+    .faq summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--muted);
+      transition: transform .2s ease;
+    }
+    .faq details[open] summary::after { content: '−'; }
+    .faq details p { color: var(--muted); margin-top: 12px; font-size: 14px; line-height: 1.6; max-width: 60ch; }
+
+    @media (max-width: 980px) {
+      .pkg-grid { grid-template-columns: 1fr; }
+      .pkg { border-right: 0; border-bottom: 1px solid var(--hairline); }
+      .pkg:last-child { border-bottom: 0; }
+      .add-ons { grid-template-columns: 1fr 1fr; }
+      .add-on:nth-child(3n) { border-right: 1px solid var(--hairline); }
+      .add-on:nth-child(2n) { border-right: 0; }
+      .process { grid-template-columns: 1fr 1fr; }
+      .process .step:nth-child(2n) { border-right: 0; }
+      .process .step { border-bottom: 1px solid var(--hairline); }
+      .process .step:nth-last-child(-n+2) { border-bottom: 0; }
+      .faq { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 580px) {
+      .add-ons { grid-template-columns: 1fr; }
+      .add-on { border-right: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <a href="home.html" class="brand"><span class="mark"></span><span>K Aditya</span><span class="role">Portrait · Studio</span></a>
+    <nav class="nav-links">
+      <a href="home.html">Index</a>
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="services.html" aria-current="page">Services</a>
+      <a href="journal.html">Journal</a>
+      <a href="press.html">Press</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" data-menu-toggle aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="svc-head">
+  <div class="wrap">
+    <span class="eyebrow">Services & rates — 2026</span>
+    <h1>Three ways to commission a sitting. All include the film.</h1>
+    <p class="lead">I work with three default packages — most clients book the Sitting. Pricing is in INR and includes GST. Travel inside Mumbai is included; outside Mumbai is at cost.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pkg-grid">
+    <div class="pkg">
+      <div class="kind">For — couples, individuals</div>
+      <div class="name">The Sitting</div>
+      <div class="price">
+        <span class="from">from</span>
+        ₹ 38,000 <span class="unit">/ session</span>
+      </div>
+      <ul>
+        <li>60-minute studio session in Bandra</li>
+        <li>Two rolls of medium-format film (24 frames)</li>
+        <li>Hand-edited contact sheet within 7 days</li>
+        <li>Five final high-resolution scans</li>
+        <li>One 8×10 archival print, shipped</li>
+        <li>Wardrobe consult by email beforehand</li>
+      </ul>
+      <a href="contact.html" class="btn ghost cta">Enquire — Sitting <span class="arr">→</span></a>
+    </div>
+
+    <div class="pkg featured">
+      <span class="badge">Most booked</span>
+      <div class="kind">For — weddings, families, milestones</div>
+      <div class="name">The Day</div>
+      <div class="price">
+        <span class="from">from</span>
+        ₹ 1,80,000 <span class="unit">/ day</span>
+      </div>
+      <ul>
+        <li>Up to 10 hours of coverage, single photographer</li>
+        <li>Pre-event walkthrough at the venue</li>
+        <li>Mix of medium-format film + digital</li>
+        <li>Curated gallery of ~120 final frames</li>
+        <li>Private online gallery, password-protected</li>
+        <li>Two 11×14 archival prints of your choice</li>
+        <li>Optional fine-art book at cost (from ₹ 18,000)</li>
+      </ul>
+      <a href="contact.html" class="btn cta">Enquire — The Day <span class="arr">→</span></a>
+    </div>
+
+    <div class="pkg">
+      <div class="kind">For — brands, agencies, editorial</div>
+      <div class="name">The Commission</div>
+      <div class="price">
+        <span class="from">from</span>
+        ₹ 2,50,000 <span class="unit">/ project</span>
+      </div>
+      <ul>
+        <li>Brief, mood-board, treatment within one week</li>
+        <li>One- or two-day shoot, full crew on request</li>
+        <li>Usage license — 18 months, India, all media</li>
+        <li>Final retouching by an in-house technician</li>
+        <li>Project archive delivered on encrypted drive</li>
+        <li>Licensing extension available, transparent rate-card</li>
+      </ul>
+      <a href="contact.html" class="btn ghost cta">Enquire — Commission <span class="arr">→</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="section-head" style="margin-top:24px;">
+    <div>
+      <span class="eyebrow">Add-ons</span>
+      <h2 style="margin-top:12px; font-size:clamp(24px,2.6vw,34px);">Extras priced à la carte.</h2>
+    </div>
+    <div class="meta">Quoted at booking</div>
+  </div>
+  <div class="add-ons">
+    <div class="add-on">
+      <div class="num">A — 01</div>
+      <h4>Additional roll of film</h4>
+      <p>Portra 400, Portra 800, or Tri-X. Includes processing and scanning.</p>
+      <div class="price">₹ 4,500 / roll</div>
+    </div>
+    <div class="add-on">
+      <div class="num">A — 02</div>
+      <h4>Archival print, 16×20</h4>
+      <p>Printed at Tasveer, Bangalore, on Hahnemühle Photo Rag.</p>
+      <div class="price">₹ 9,800 / print</div>
+    </div>
+    <div class="add-on">
+      <div class="num">A — 03</div>
+      <h4>Linen-bound studio book</h4>
+      <p>Twenty-page fine-art binding, your choice of sequence. 8×10.</p>
+      <div class="price">from ₹ 22,000</div>
+    </div>
+    <div class="add-on">
+      <div class="num">A — 04</div>
+      <h4>Second photographer</h4>
+      <p>For days that span more than one room. Booked from my associates pool.</p>
+      <div class="price">₹ 35,000 / day</div>
+    </div>
+    <div class="add-on">
+      <div class="num">A — 05</div>
+      <h4>Wardrobe / styling</h4>
+      <p>Tanvi Joshi, my long-standing collaborator. Half- or full-day rate.</p>
+      <div class="price">from ₹ 18,000</div>
+    </div>
+    <div class="add-on">
+      <div class="num">A — 06</div>
+      <h4>Travel beyond Bombay</h4>
+      <p>Flights, lodging, and a per-day kit insurance fee. Quoted at cost.</p>
+      <div class="price">at cost</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="section-head" style="margin-top:64px;">
+    <div>
+      <span class="eyebrow">How it works</span>
+      <h2 style="margin-top:12px; font-size:clamp(24px,2.6vw,34px);">From the first email to the final print.</h2>
+    </div>
+    <div class="meta">~ 3 to 6 weeks end-to-end</div>
+  </div>
+  <div class="process">
+    <div class="step">
+      <div class="num">01</div>
+      <h4>Email</h4>
+      <p>You write with the rough date and what the sitting is for. I reply within 48 hours, often with a question or two.</p>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h4>Hold the date</h4>
+      <p>A 30% retainer holds the date on my calendar. We'll have one short call to walk through wardrobe and references.</p>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h4>The sitting</h4>
+      <p>You arrive a little nervous. We talk for ten minutes. We make pictures for forty more. We have tea.</p>
+    </div>
+    <div class="step">
+      <div class="num">04</div>
+      <h4>Delivery</h4>
+      <p>Contact sheet within a week. Final scans and the print within three. Everything in a small linen folder, by hand.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="faq">
+    <div>
+      <h2>Questions, asked often.</h2>
+      <p class="subtle" style="margin-top:14px; font-size:14px; max-width:30ch;">If yours isn't here, write to me — I'll answer, and I'll add it.</p>
+    </div>
+    <div>
+      <details open>
+        <summary>Do you shoot weddings outside India?</summary>
+        <p>Yes — about three a year. Travel and lodging are billed at cost; the shoot fee is the same as in India. Expect 12–14 weeks notice for international dates.</p>
+      </details>
+      <details>
+        <summary>Why is film priced separately on commissions?</summary>
+        <p>So you can choose. A small brand campaign might want all-film; a larger one might want film for the hero shots and digital for the supporting frames. I'd rather not pad an estimate with rolls that won't get loaded.</p>
+      </details>
+      <details>
+        <summary>Can I see the contact sheet before the final cull?</summary>
+        <p>Always. Every package includes a contact sheet review. You're welcome to flag frames you'd like me to look at twice, though the final cull is mine.</p>
+      </details>
+      <details>
+        <summary>Do you do retouching?</summary>
+        <p>Very lightly, and only for skin texture, stray hairs, and the occasional dust mark from scanning. I won't reshape faces. If that's important to you, I'm probably not your photographer.</p>
+      </details>
+      <details>
+        <summary>What's the cancellation policy?</summary>
+        <p>The 30% retainer is non-refundable up to 14 days before the shoot. If you reschedule once within 30 days, that retainer carries to the new date.</p>
+      </details>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="footer-tag">K Aditya Dora — making quiet portraits since 2015.</div></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="press.html">Press</a></li><li><a href="journal.html">Journal</a></li></ul></div>
+      <div><h4>Work</h4><ul><li><a href="work.html">Archive</a></li><li><a href="series.html">Series</a></li><li><a href="work.html">Editorial</a></li><li><a href="work.html">Personal</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Are.na</a></li><li><a href="#">Read.cv</a></li><li><a href="contact.html">Email →</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> K Aditya Dora · Studio in Bandra, Bombay</span>
+      <span>Site index: 09 pages</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
